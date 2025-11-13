@@ -1,0 +1,64 @@
+### Objetivo
+
+Criar uma API REST simples de **Cliente**.
+
+### Tecnologias esperadas
+
+* Java 17 (ou 11 se for o que ele tiver)
+* Spring Boot (versão estável atual)
+* Dependências mínimas:
+
+  * Spring Web
+  * Spring Data JPA
+  * H2 Database
+  * (Opcional) Lombok
+
+### Modelo de domínio
+
+**Entidade `Cliente`**
+
+* `id` (Long) – chave primária, auto-gerado
+* `nome` (String) – obrigatório, min 3 caracteres
+* `email` (String) – obrigatório, formato válido
+* `dataCadastro` (LocalDateTime) – setado automaticamente na criação
+
+### Endpoints obrigatórios
+
+1. `POST /clientes`
+
+   * Recebe JSON com `nome` e `email`.
+   * Cria cliente, seta `dataCadastro = agora`, salva no DB.
+   * Retorna o cliente criado.
+
+2. `GET /clientes`
+
+   * Retorna lista de todos os clientes.
+
+3. `GET /clientes/{id}`
+
+   * Retorna o cliente pelo id.
+   * Se não existir, retorna **404** com um JSON tipo:
+
+     ```json
+     {
+       "mensagem": "Cliente não encontrado",
+       "timestamp": "2025-11-13T10:00:00"
+     }
+     ```
+
+4. Endpoint: `GET /clientes/export/csv`
+* Retorno:
+
+  * **Content-Type:** `text/csv`
+  * **Header:** `Content-Disposition: attachment; filename="clientes.csv"`
+
+  ```csv
+  id;nome;email;dataCadastro
+  1;Maria Silva;maria@example.com;2025-11-13T10:00:00
+  2;João Souza;joao@example.com;2025-11-13T11:30:00
+  ```
+
+### Regras de validação
+
+* `nome`: obrigatório, mínimo 3 caracteres
+* `email`: obrigatório, e-mail válido
